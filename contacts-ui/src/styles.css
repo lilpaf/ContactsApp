@@ -1,0 +1,40 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.native-select {
+  border: 1px solid var(--p-inputtext-border-color, #d1d5db);
+  border-radius: 6px 0 0 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  background: var(--p-inputtext-background, #fff);
+  max-width: 9rem;
+  height: 100%;
+  outline: none;
+}
+
+.native-select:focus {
+  border-color: var(--p-primary-color, #6366f1);
+  box-shadow: 0 0 0 1px var(--p-primary-color, #6366f1);
+}
+
+.font-monospace {
+  font-family: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}

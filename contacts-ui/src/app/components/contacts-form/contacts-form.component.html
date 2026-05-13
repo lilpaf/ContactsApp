@@ -1,0 +1,159 @@
+@if (visible()) {
+  <p-dialog
+    [header]="title"
+    [visible]="true"
+    [modal]="true"
+    [closable]="false"
+    [closeOnEscape]="false"
+    [style]="{ width: '780px', 'max-width': '95vw' }"
+    [resizable]="false"
+  >
+    <div data-testid="contact-dialog">
+      @if (serverError()?.length) {
+        <div
+          style="
+            border: 1px solid #fca5a5;
+            background: #fef2f2;
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+          "
+        >
+          <ul style="margin: 0; padding-left: 1.25rem; color: #dc2626">
+            @for (msg of serverError()!; track msg) {
+              <li>{{ msg }}</li>
+            }
+          </ul>
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem">
+          <div class="field">
+            <label for="firstName">First Name <span style="color: #dc2626">*</span></label>
+            <input
+              pInputText
+              id="firstName"
+              type="text"
+              formControlName="firstName"
+              [invalid]="!!errorMessage('firstName')"
+              placeholder="Enter first name"
+              data-testid="input-firstName"
+              style="width: 100%"
+            />
+            @if (errorMessage('firstName'); as msg) {
+              <small class="p-error">{{ msg }}</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="surname">Surname <span style="color: #dc2626">*</span></label>
+            <input
+              pInputText
+              id="surname"
+              type="text"
+              formControlName="surname"
+              [invalid]="!!errorMessage('surname')"
+              placeholder="Enter surname"
+              data-testid="input-surname"
+              style="width: 100%"
+            />
+            @if (errorMessage('surname'); as msg) {
+              <small class="p-error">{{ msg }}</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of Birth <span style="color: #dc2626">*</span></label>
+            <p-datepicker
+              inputId="dob"
+              formControlName="dateOfBirth"
+              [invalid]="!!errorMessage('dateOfBirth')"
+              [maxDate]="maxDate"
+              dateFormat="dd/mm/yy"
+              [showIcon]="true"
+              [fluid]="true"
+              appendTo="body"
+              data-testid="input-dob"
+            />
+            @if (errorMessage('dateOfBirth'); as msg) {
+              <small class="p-error">{{ msg }}</small>
+            }
+          </div>
+
+          <div class="field">
+            <label for="phoneLocal">Phone Number <span style="color: #dc2626">*</span></label>
+            <p-inputgroup>
+              <select
+                class="native-select"
+                formControlName="phoneCountryCode"
+                data-testid="select-phoneCountryCode"
+              >
+                @for (cc of countryCodes; track cc.code) {
+                  <option [value]="cc.code">{{ cc.label }}</option>
+                }
+              </select>
+              <input
+                pInputText
+                id="phoneLocal"
+                type="text"
+                formControlName="phoneLocal"
+                [invalid]="!!errorMessage('phoneLocal')"
+                placeholder="884127853"
+                data-testid="input-phoneNumber"
+              />
+            </p-inputgroup>
+
+            @if (errorMessage('phoneCountryCode') ?? errorMessage('phoneLocal'); as msg) {
+              <small class="p-error">{{ msg }}</small>
+            }
+          </div>
+
+          <div class="field" style="grid-column: 1 / -1">
+            <label for="address">Address <span style="color: #dc2626">*</span></label>
+            <input
+              pInputText
+              id="address"
+              type="text"
+              formControlName="address"
+              [invalid]="!!errorMessage('address')"
+              placeholder="Enter full address"
+              data-testid="input-address"
+              style="width: 100%"
+            />
+            @if (errorMessage('address'); as msg) {
+              <small class="p-error">{{ msg }}</small>
+            }
+          </div>
+
+          <div class="field" style="grid-column: 1 / -1">
+            <label for="iban">IBAN <span style="color: #dc2626">*</span></label>
+            <input
+              pInputText
+              id="iban"
+              type="text"
+              formControlName="iban"
+              [invalid]="!!errorMessage('iban')"
+              placeholder="GB82WEST12345698765432"
+              data-testid="input-iban"
+              style="width: 100%; font-family: monospace"
+            />
+            @if (errorMessage('iban'); as msg) {
+              <small class="p-error">{{ msg }}</small>
+            }
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <ng-template pTemplate="footer">
+      <p-button
+        label="Cancel"
+        severity="secondary"
+        (onClick)="onCancel()"
+        data-testid="btn-cancel"
+      />
+      <p-button label="Save" icon="pi pi-check" (onClick)="onSubmit()" data-testid="btn-save" />
+    </ng-template>
+  </p-dialog>
+}

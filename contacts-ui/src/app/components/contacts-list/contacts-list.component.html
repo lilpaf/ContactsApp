@@ -1,0 +1,126 @@
+<p-toast />
+
+<div style="padding: 1.5rem 2rem">
+  <div
+    style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    "
+  >
+    <h1 style="margin: 0; font-size: 1.5rem; font-weight: 700">Contacts</h1>
+    <p-button
+      label="Add Contact"
+      icon="pi pi-plus"
+      (onClick)="openCreateForm()"
+      data-testid="new-contact-btn"
+    />
+  </div>
+
+  @if (loading()) {
+    <div style="text-align: center; padding: 3rem 0">
+      <p-progressspinner />
+    </div>
+  } @else {
+    <p-table
+      [value]="contacts()"
+      dataKey="id"
+      [tableStyle]="{ 'min-width': '60rem' }"
+      data-testid="contacts-table"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>First Name</th>
+          <th>Surname</th>
+          <th>Date of Birth</th>
+          <th>Address</th>
+          <th>Phone Number</th>
+          <th>IBAN</th>
+          <th style="width: 7rem">Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-contact>
+        <tr data-testid="contact-row">
+          <td>{{ contact.firstName }}</td>
+          <td>{{ contact.surname }}</td>
+          <td>{{ contact.dateOfBirth }}</td>
+          <td>{{ contact.address }}</td>
+          <td>{{ contact.phoneNumber }}</td>
+          <td class="font-monospace" style="font-size: 0.875rem">{{ contact.iban }}</td>
+          <td style="display: flex; gap: 0.35rem">
+            <p-button
+              icon="pi pi-pencil"
+              [outlined]="true"
+              severity="secondary"
+              size="small"
+              (onClick)="openEditForm(contact)"
+              data-testid="edit-btn"
+              title="Edit contact"
+            />
+            <p-button
+              icon="pi pi-trash"
+              [outlined]="true"
+              severity="danger"
+              size="small"
+              (onClick)="confirmDelete(contact)"
+              data-testid="delete-btn"
+              title="Delete contact"
+            />
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="7" style="text-align: center; padding: 3rem; color: #888">
+            <i
+              class="pi pi-users"
+              style="font-size: 2rem; display: block; margin-bottom: 0.5rem"
+            ></i>
+            No contacts found. Click "Add Contact" to add one.
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  }
+</div>
+
+@if (deleteTarget()) {
+  <p-dialog
+    header="Confirm Delete"
+    [visible]="true"
+    [modal]="true"
+    [closable]="false"
+    [closeOnEscape]="false"
+    [style]="{ width: '32rem' }"
+  >
+    <div data-testid="confirm-dialog">
+      <p style="margin: 0">
+        Are you sure you want to delete
+        <strong>{{ deleteTarget()!.firstName }} {{ deleteTarget()!.surname }}</strong
+        >? This action cannot be undone.
+      </p>
+    </div>
+    <ng-template pTemplate="footer">
+      <p-button
+        label="Cancel"
+        severity="secondary"
+        (onClick)="cancelDelete()"
+        data-testid="btn-cancel-delete"
+      />
+      <p-button
+        label="Delete"
+        severity="danger"
+        (onClick)="executeDelete()"
+        data-testid="btn-confirm-delete"
+      />
+    </ng-template>
+  </p-dialog>
+}
+
+<contacts-form
+  [visible]="formVisible()"
+  [contact]="selectedContact()"
+  (saved)="onFormSaved()"
+  (closed)="onFormClose()"
+/>

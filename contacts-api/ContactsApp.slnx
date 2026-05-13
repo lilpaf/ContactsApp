@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ContactsApp.Domain/ContactsApp.Domain.csproj" />
+  <Project Path="ContactsApp.API/ContactsApp.Api.csproj" DisplayName="ContactsApp.API" />
+  <Project Path="ContactsApp.Application/ContactsApp.Application.csproj" />
+  <Project Path="ContactsApp.Infrastructure/ContactsApp.Infrastructure.csproj" />
+</Solution>
